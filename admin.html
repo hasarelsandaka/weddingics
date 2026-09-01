@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guest List — Wedding Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<header class="admin-header">
+  <h1>Kalasi &amp; Vidushan — Guest List</h1>
+  <button id="logout-btn" class="btn ghost">Sign out</button>
+</header>
+
+<main class="admin-main">
+
+  <!-- ===================== SUMMARY ===================== -->
+  <section class="summary-row">
+    <div class="summary-card"><span id="sum-total">0</span><label>Invitations sent</label></div>
+    <div class="summary-card yes"><span id="sum-yes">0</span><label>Attending</label></div>
+    <div class="summary-card no"><span id="sum-no">0</span><label>Declined</label></div>
+    <div class="summary-card pending"><span id="sum-pending">0</span><label>Awaiting reply</label></div>
+  </section>
+
+  <!-- ===================== ADD GUEST FORM ===================== -->
+  <section class="add-guest-card">
+    <h2>Add a guest</h2>
+    <form id="add-guest-form">
+      <div class="field">
+        <label for="g-name">Guest / family name</label>
+        <input id="g-name" type="text" placeholder="e.g. The Perera Family" required>
+      </div>
+      <div class="field">
+        <label for="g-invite-for">This invitation is for</label>
+        <select id="g-invite-for">
+          <option value="individual"> you </option>
+          <option value="couple"> you two </option>
+          <option value="family"> all of you</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="g-count">Number of people invited</label>
+        <input id="g-count" type="number" min="1" value="1" required>
+      </div>
+      <div class="field">
+        <label for="g-phone">WhatsApp number</label>
+        <input id="g-phone" type="tel" placeholder="e.g. 0771234567" required>
+      </div>
+      <button type="submit" class="btn solid">Create Invitation</button>
+    </form>
+  </section>
+
+  <!-- ===================== GUEST LIST ===================== -->
+  <section class="guest-list-section">
+    <h2>Guests</h2>
+    <div id="guest-list" class="guest-list"></div>
+  </section>
+
+</main>
+
+<!-- ===================== NEW LINK MODAL ===================== -->
+<div id="link-modal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Invitation ready</h3>
+    <p id="modal-guest-name" class="modal-guest-name"></p>
+    <div id="modal-qr" class="modal-qr"></div>
+    <input id="modal-link" class="modal-link" readonly>
+    <div class="modal-actions">
+      <button id="modal-copy" class="btn ghost">Copy link</button>
+      <a id="modal-whatsapp" class="btn solid" target="_blank" rel="noopener">Send via WhatsApp</a>
+    </div>
+    <button id="modal-close" class="modal-close">Close</button>
+  </div>
+</div>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
