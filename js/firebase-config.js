@@ -15,4 +15,4 @@ export const firebaseConfig = {
 
 // EDIT: change this to your own site URL once it's hosted
 // (used to build each guest's unique invitation link)
-export const SITE_URL = "https://weddingics-faj7x8l7w-hasarelsandaka-3006s-projects.vercel.app/";
+export const SITE_URL = "https://weddingics-kiocznvx7-hasarelsandaka-3006s-projects.vercel.app/";
