@@ -155,6 +155,20 @@ body.no-scroll {
 }
 @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
 
+/* Couple ගේ නම තියෙන Heading එකට මේක දාන්න (h1 හෝ අදාළ class එක) */
+h1, .hero-title {
+  /* අකුරු වටේට සුදු පාට Smooth Glow එකක් සහ Light Outline එකක් එකතු කරයි */
+  text-shadow: 
+    0px 0px 15px rgba(255, 255, 255, 0.9),
+    0px 0px 25px rgba(255, 255, 255, 0.9),
+    0px 0px 35px rgba(255, 255, 255, 0.8),
+    1px 1px 2px rgba(255, 255, 255, 1),
+    -1px -1px 2px rgba(255, 255, 255, 1) !important;
+    
+  position: relative;
+  z-index: 10; /* අකුරු Photos වලට වඩා උඩින් තියෙන බව සහතික කරන්න */
+}
+
 /* ---------- countdown ---------- */
 #countdown{ background:var(--emerald); color:var(--ivory); }
 #countdown h2{color:var(--ivory); font-size:34px; margin-bottom:44px;}
@@ -624,4 +638,115 @@ body, html {
   margin: 15px 0;
   box-shadow: 0 8px 25px rgba(0,0,0,0.05);
   text-align: center;
+}
+
+/* =========================================================
+   PURE MOBILE VIEW OVERRIDE (For Mobile Screens Only)
+   ========================================================= */
+@media screen and (max-width: 768px) {
+
+  /* 1. Page Margin & Outer Spacing Clean Fix */
+  html, body {
+    width: 100% !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+
+  /* 2. Main Container Full Mobile Width (Blank Space Elimination) */
+  #invitation-content, 
+  .container, 
+  .main-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 10px 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 3. Mobile Card Styling (KodexLK Clean Glass Style) */
+  .details-card, 
+  .card, 
+  .rsvp-container, 
+  section {
+    width: 100% !important;
+    margin: 12px 0 !important;
+    padding: 18px 12px !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+
+  /* 4. Hero Banner Image Mobile Fitting */
+  .hero-wrapper, 
+  .hero-section {
+    width: 100% !important;
+    height: 55vh !important;
+    min-height: 350px !important;
+    border-radius: 0 0 20px 20px !important;
+  }
+
+  .hero-wrapper img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  /* 5. Mobile Gallery Grid (Collage without Empty Spaces) */
+  .gallery-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    padding: 5px 0 !important;
+  }
+
+  .gallery-grid img {
+    width: 100% !important;
+    height: 140px !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
+  }
+
+  .gallery-grid img.featured-photo {
+    grid-column: span 2 !important;
+    height: 200px !important;
+  }
+
+  /* 6. Typography & Countdown Adjustments */
+  h1, .hero-title {
+    font-size: 1.8rem !important;
+    line-height: 1.2 !important;
+  }
+
+  h2 {
+    font-size: 1.4rem !important;
+  }
+
+  .countdown-timer {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+  }
+
+  .countdown-item {
+    padding: 6px 2px !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* 7. Music Button Mobile Floating Fix */
+  #music-toggle {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    position: fixed !important;
+    bottom: 16px !important;
+    right: 16px !important;
+    border-radius: 50% !important;
+    z-index: 99999 !important;
+  }
 }
