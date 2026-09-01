@@ -514,86 +514,114 @@ footer .note{font-size:13px; opacity:.55; margin-top:10px;}
   }
 }
 
-/* ==========================================
-   MOBILE RESPONSIVE & CREATIVE FIXES
-   ========================================== */
-
-/* Background Images Mobile Fitting */
-body, .hero-section, .card, .bg-image-container {
-  background-size: cover !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
-  background-attachment: scroll !important; /* Mobile safari/chrome fix */
+/* =========================================================
+   1. MUSIC BUTTON FIX (Fixed Circle Style)
+   ========================================================= */
+#music-toggle, .music-toggle-btn {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  z-index: 9999 !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important;
 }
 
-/* Mobile Screen Breakpoints (Phones) */
-@media screen and (max-width: 768px) {
-  
-  /* Container Padding & Font Adjustments */
-  body {
-    padding: 10px !important;
-    font-size: 14px;
-  }
+/* =========================================================
+   2. REMOVE BLANK SPACES & EVEN LAYOUT PADDING
+   ========================================================= */
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
 
-  /* Main Card Creative Backdrop Filter */
-  .card-container, .main-wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 15px !important;
-    margin: 0 auto !important;
-    border-radius: 16px !important;
-    backdrop-filter: blur(8px); /* Modern Glassmorphic Look */
-    background: rgba(255, 255, 255, 0.92) !important;
-  }
+.invitation-container, .card, section {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 2rem !important;
+  padding-bottom: 2rem !important;
+}
 
-  /* Dynamic & Elegant Headings */
-  h1, .hero-title {
-    font-size: 2.2rem !important;
-    line-height: 1.2 !important;
-    margin-bottom: 10px !important;
-  }
+/* Blank space adu karana Card Container Layout එක */
+#invitation-content {
+  max-width: 600px; /* Modern Invitation Card Standard Width */
+  margin: 0 auto;
+  padding: 15px;
+}
 
-  h2 {
-    font-size: 1.6rem !important;
-  }
+/* =========================================================
+   3. KODEXLK STYLE - PHOTO COLLAGE & HERO IMAGE OVERLAYS
+   ========================================================= */
 
-  /* Gallery Grid Mobile Stack */
-  .gallery-grid, .photo-album {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important; /* Mobile row ekata photo 2 gane */
-    gap: 8px !important;
-  }
+/* Hero Top Banner Frame */
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+  height: 70vh; /* Phone and PC screen height adjustment */
+  max-height: 550px;
+  overflow: hidden;
+  border-radius: 0 0 24px 24px;
+}
 
-  .gallery-grid img {
-    height: 140px !important;
-    object-fit: cover !important;
-    border-radius: 10px !important;
-  }
+.hero-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 
-  /* Countdown Clock Fix */
-  .countdown-timer {
-    display: flex !important;
-    justify-content: space-around !important;
-    gap: 5px !important;
-  }
+.hero-overlay-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  color: #fff;
+  padding: 30px 20px 15px 20px;
+  text-align: center;
+}
 
-  .countdown-item {
-    min-width: 65px !important;
-    padding: 8px 4px !important;
-    font-size: 0.8rem !important;
-  }
+/* Creative Modern Photo Gallery (Grid without blank space) */
+.gallery-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+  padding: 10px 0 !important;
+}
 
-  /* Event Details & Schedule Stack */
-  .event-details, .info-row {
-    flex-direction: column !important;
-    text-align: center !important;
-  }
+.gallery-grid img {
+  width: 100% !important;
+  height: 180px !important;
+  object-fit: cover !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
 
-  /* Buttons Full-Width for Mobile Touch */
-  .btn, button, input[type="submit"] {
-    width: 100% !important;
-    padding: 14px !important;
-    font-size: 16px !important;
-    margin-top: 10px !important;
-  }
+.gallery-grid img:hover {
+  transform: scale(1.02);
+}
+
+/* Big Featured Center Photo (KodexLK Style) */
+.featured-photo {
+  grid-column: span 2;
+  height: 250px !important;
+}
+
+/* Glassmorphism Invitation Details Box */
+.details-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.3); /* Gold Accent Border */
+  border-radius: 16px;
+  padding: 25px 20px;
+  margin: 15px 0;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+  text-align: center;
 }
