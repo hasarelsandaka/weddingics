@@ -135,26 +135,55 @@ body.no-scroll {
   margin-bottom:10px; letter-spacing:.02em; text-align:center; padding:0 20px;
 }
 
-/* ---------- hero ---------- */
-#hero{
-  min-height:100vh; display:flex; align-items:center; justify-content:center;
-  text-align:center; position:relative;
-  background:radial-gradient(circle at 50% 0%, var(--ivory-deep), var(--ivory) 60%);
-  padding:60px 24px;
+/* Hero Section Container Fix */
+.hero-section, #hero {
+  min-height: 100vh !important; /* Full Screen Height */
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important; /* Top, Middle, Bottom spaces balance wema */
+  align-items: center !important;
+  padding: 40px 20px 20px 20px !important; /* Udin saha Yatin pad gap eka adu kirema */
+  box-sizing: border-box !important;
 }
-#hero .frond{margin-bottom:28px;}
-#hero .date-line{ letter-spacing:.3em; text-transform:uppercase; font-size:13px; color:var(--wine); margin-bottom:22px; }
-#hero h1{ font-size:clamp(46px, 9vw, 96px); line-height:1.05; color:var(--emerald); }
-#hero .amp{ display:block; font-style:italic; color:var(--gold); font-size:.55em; margin:6px 0; }
-#hero .location{ margin-top:26px; font-size:15px; letter-spacing:.05em; color:var(--ink); opacity:.75; }
-.hero-guest-line{ margin-top:14px; font-size:14px; color:var(--wine); font-style:italic; }
-.scroll-cue{
-  position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
-  font-size:11px; letter-spacing:.25em; text-transform:uppercase; color:var(--emerald); opacity:.6;
-  animation:bob 2.4s ease-in-out infinite;
-}
-@keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
 
+/* Background Photo Size Fix */
+.hero-section {
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* Top Symbol & Date Spacing Fix */
+.hero-top-logo, .symbol-wrapper {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+/* Middle Content Area Spread Fix */
+.hero-content-wrapper {
+  margin: auto 0 !important; /* Center content naturally */
+  width: 100% !important;
+  text-align: center !important;
+}
+
+/* Kalasi & Vidushan Name Spacing */
+h1, .hero-title {
+  font-size: 2.6rem !important;
+  margin: 15px 0 !important;
+  line-height: 1.1 !important;
+}
+
+/* Invited Button Container Position */
+.invited-pill, .invitation-box {
+  margin: 25px auto 10px auto !important;
+  width: 90% !important;
+  max-width: 320px !important;
+}
+
+/* Bottom "SCROLL" Indicator Position */
+.scroll-indicator {
+  margin-bottom: 10px !important;
+  margin-top: auto !important;
+}
 /* ---------- countdown ---------- */
 #countdown{ background:var(--emerald); color:var(--ivory); }
 #countdown h2{color:var(--ivory); font-size:34px; margin-bottom:44px;}
