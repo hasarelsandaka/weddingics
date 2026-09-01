@@ -513,3 +513,87 @@ footer .note{font-size:13px; opacity:.55; margin-top:10px;}
     font-size: 16px;
   }
 }
+
+/* ==========================================
+   MOBILE RESPONSIVE & CREATIVE FIXES
+   ========================================== */
+
+/* Background Images Mobile Fitting */
+body, .hero-section, .card, .bg-image-container {
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important; /* Mobile safari/chrome fix */
+}
+
+/* Mobile Screen Breakpoints (Phones) */
+@media screen and (max-width: 768px) {
+  
+  /* Container Padding & Font Adjustments */
+  body {
+    padding: 10px !important;
+    font-size: 14px;
+  }
+
+  /* Main Card Creative Backdrop Filter */
+  .card-container, .main-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 15px !important;
+    margin: 0 auto !important;
+    border-radius: 16px !important;
+    backdrop-filter: blur(8px); /* Modern Glassmorphic Look */
+    background: rgba(255, 255, 255, 0.92) !important;
+  }
+
+  /* Dynamic & Elegant Headings */
+  h1, .hero-title {
+    font-size: 2.2rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 10px !important;
+  }
+
+  h2 {
+    font-size: 1.6rem !important;
+  }
+
+  /* Gallery Grid Mobile Stack */
+  .gallery-grid, .photo-album {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important; /* Mobile row ekata photo 2 gane */
+    gap: 8px !important;
+  }
+
+  .gallery-grid img {
+    height: 140px !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
+  }
+
+  /* Countdown Clock Fix */
+  .countdown-timer {
+    display: flex !important;
+    justify-content: space-around !important;
+    gap: 5px !important;
+  }
+
+  .countdown-item {
+    min-width: 65px !important;
+    padding: 8px 4px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Event Details & Schedule Stack */
+  .event-details, .info-row {
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+
+  /* Buttons Full-Width for Mobile Touch */
+  .btn, button, input[type="submit"] {
+    width: 100% !important;
+    padding: 14px !important;
+    font-size: 16px !important;
+    margin-top: 10px !important;
+  }
+}
