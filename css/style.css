@@ -339,42 +339,7 @@ footer .note{font-size:13px; opacity:.55; margin-top:10px;}
   to { transform: scaleX(1); }
 }
 
-/* ---------- Hero Floating Couple Photos ---------- */
-#hero {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
-.hero-content {
-  position: relative;
-  z-index: 5;
-}
-
-.hero-photo-card {
-  position: absolute;
-  top: 50%;
-  width: 220px;
-  height: 310px;
-  z-index: 3;
-  pointer-events: none;
-}
-
-/* Left Card Position & Tilt */
-.hero-photo-card.left {
-  left: 6%;
-  transform: translateY(-50%) rotate(-6deg);
-  animation: floatLeft 6s ease-in-out infinite;
-}
-
-/* Right Card Position & Tilt */
-.hero-photo-card.right {
-  right: 6%;
-  transform: translateY(-50%) rotate(6deg);
-  animation: floatRight 7s ease-in-out infinite;
-}
 
 /* Card Styling with Gold Glow Live Effect */
 .card-inner {
