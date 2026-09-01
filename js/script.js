@@ -29,13 +29,15 @@ async function init() {
 
 function showInvalid() {
   document.body.classList.remove('no-scroll');
+  content.classList.add('hidden'); // 👈 me line eka ekathu karanna
   invalidScreen.classList.remove('hidden');
 }
 
 function showInvitation(guest) {
+  invalidScreen.classList.add('hidden'); // 👈 me line eka function eka mulatama ekathu karanna
   content.classList.remove('hidden');
 
-  const greetingText = `Dear ${guest.name}`;
+  const greetingText = `Dear ${guest.name || 'Valued Guest'}`;
   document.getElementById('guest-greeting').textContent = greetingText;
 
   // Strikethrough Badge Dynamic Logic
@@ -143,13 +145,16 @@ function stopAutoScroll() {
 
 /* ---------- countdown ---------- */
 function setupCountdown() {
-  const weddingDate = new Date('2026-12-12T09:30:00');
+  // 👈 String eka wenuwata Year, Month (0-based: Dec = 11), Date, Hours pass karanna
+  const weddingDate = new Date(2026, 11, 12, 9, 30, 0);
+
   function tick() {
-    const diff = Math.max(0, weddingDate - new Date());
+    const diff = Math.max(0, weddingDate.getTime() - new Date().getTime());
+    
     document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2,'0');
-    document.getElementById('cd-hours').textContent = String(Math.floor(diff / 3600000) % 24).padStart(2,'0');
-    document.getElementById('cd-mins').textContent = String(Math.floor(diff / 60000) % 60).padStart(2,'0');
-    document.getElementById('cd-secs').textContent = String(Math.floor(diff / 1000) % 60).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2,'0');
   }
   tick();
   setInterval(tick, 1000);
