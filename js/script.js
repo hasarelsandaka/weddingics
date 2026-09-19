@@ -90,9 +90,6 @@ function setupEnvelopeAndMusic() {
       // Top එකට Set කර Auto Scroll එක පටන් ගැනීම
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       
-      // Envelope එක Open වී තත්පර 1.5 කට පසු හිමින් Auto-scroll පටන් ගනී
-      setTimeout(startAutoScroll, 1500);
-
     }, 900);
 
     bgm.volume = 0.5;
@@ -110,37 +107,6 @@ function setupEnvelopeAndMusic() {
       musicToggle.classList.remove('playing');
     }
   });
-}
-
-/* ---------- Slow Auto Scroll Function ---------- */
-let autoScrollInterval = null;
-
-function startAutoScroll() {
-  // Speed එක පාලනය කිරීම: මෙතන 1 යනු Pixel ගණනයි, 25ms යනු Time Interval එකයි (අගය වැඩි කරන තරමට හිමින් යයි)
-  const scrollSpeed = 1; 
-  const scrollDelay = 25; 
-
-  autoScrollInterval = setInterval(() => {
-    // Page එකේ අන්තිමටම ආවාම Scroll එක Stop වෙනවා
-    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 2) {
-      stopAutoScroll();
-    } else {
-      window.scrollBy(0, scrollSpeed);
-    }
-  }, scrollDelay);
-
-  // User විසින් Touch කළොත්, Scroll කළොත් හෝ Click කළොත් Autoscroll එක නතර කිරීම
-  window.addEventListener('wheel', stopAutoScroll, { once: true });
-  window.addEventListener('touchstart', stopAutoScroll, { once: true });
-  window.addEventListener('mousedown', stopAutoScroll, { once: true });
-  window.addEventListener('keydown', stopAutoScroll, { once: true });
-}
-
-function stopAutoScroll() {
-  if (autoScrollInterval) {
-    clearInterval(autoScrollInterval);
-    autoScrollInterval = null;
-  }
 }
 
 /* ---------- countdown ---------- */
